@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-lens="tester">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hồ Văn Tiết – Portfolio</title>
+
+<style>
+:root{--bg:#f5f4fa;--surface:#fff;--ink:#1d1b30;--muted:#5d5a75;--line:#dcd9ea;--accent:#6a2fb5;--accent-soft:#ece3f8;--on-accent:#fff;--orb:.35;
+--display:"Times New Roman",Times,serif;--body:"Times New Roman",Times,serif;--t1:25pt;--t2:17pt;--t3:15px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-lens="dev"]{--accent:#1747b8;--accent-soft:#e0e8fb}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#13121e;--surface:#1c1a2b;--ink:#efedf8;--muted:#a9a5c4;--line:#322f48;--accent:#b58cf0;--accent-soft:#2d2347;--on-accent:#13121e;--orb:.28}
+:root[data-lens="dev"]:not([data-theme="light"]){--accent:#7fa6ff;--accent-soft:#1b2848}}
+:root[data-theme="dark"]{--bg:#13121e;--surface:#1c1a2b;--ink:#efedf8;--muted:#a9a5c4;--line:#322f48;--accent:#b58cf0;--accent-soft:#2d2347;--on-accent:#13121e;--orb:.28}
+:root[data-theme="dark"][data-lens="dev"]{--accent:#7fa6ff;--accent-soft:#1b2848}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t3)/1.5 var(--body);transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit}button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+svg.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}svg.f{fill:currentColor}
+svg.i{width:20px;height:20px;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.orbs i{position:fixed;border-radius:50%;filter:blur(80px);opacity:var(--orb);background:var(--accent);z-index:-1;pointer-events:none;transition:background .4s;animation:drift 18s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:420px;height:420px;top:-120px;left:-100px}
+.orbs i:nth-child(2){width:340px;height:340px;bottom:-100px;right:-80px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(90px,70px) scale(1.15)}}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  margin-right: auto;
+}
+.logo img {
+  display: block;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--line);
+}
+nav{display:flex;gap:4px;margin-right:12px}
+nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-weight:700;font-size:18px;padding:8px 14px;border-radius:999px;transition:.25s}
+nav a:hover{color:var(--accent)}
+nav a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:700 17px var(--body);border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.25s}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.seg.sm button{padding:7px 10px}
+.ibtn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .4s}
+.ibtn:hover{transform:rotate(25deg)}
+@media(max-width:860px){
+ body{padding-bottom:84px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;justify-content:space-around;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+ nav a{flex-direction:column;gap:2px;font-size:13px;padding:6px 10px;border-radius:14px}
+ .seg button{padding:7px 10px;font-size:13px}.logo{font-size:20px}}
+@media(max-width:430px){.logo{display:none}header .wrap{justify-content:space-between}}
+
+.panel{display:none;padding:56px 0 72px}.panel.on{display:block}
+.panel.on .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+h2{font:700 var(--t1)/1.1 var(--display);margin:0 0 32px;display:flex;align-items:center;gap:16px}
+h3.sub{font:700 var(--t2)/1.15 var(--display);margin:0 0 14px}
+
+.hero{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:center}
+.hi{color:var(--muted);font-weight:500;margin:0 0 6px}
+h1{font:700 var(--t1)/1.1 var(--display);margin:0 0 14px}
+.ch{display:inline-block;white-space:pre;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*50ms + .15s)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-12deg)}}
+.role{font:700 var(--t2)/1.2 var(--display);color:var(--accent);margin:0 0 18px;min-height:1.4em}
+.caret{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sum{max-width:58ch;color:var(--muted);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;color:var(--ink);transition:transform .2s,border-color .2s}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.soc{display:flex;gap:10px}
+.soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.soc a:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-6px) scale(1.08);animation:wob .5s}
+@keyframes wob{50%{transform:translateY(-10px) rotate(-10deg) scale(1.12)}}
+
+.orbit{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto}
+.orbit::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px dashed var(--accent);opacity:.45;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{
+  position:absolute;inset:22%;border-radius:50%;
+  background:var(--accent);padding:4px;
+  overflow:hidden;
+  transition:background .4s;
+  animation:pulse 3.2s ease-in-out infinite
+}
+.avatar img{
+  width:100%;height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center top;
+  display:block
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 8px var(--accent-soft)}50%{box-shadow:0 0 0 22px transparent}}
+.fl{position:absolute;transform:translate(-50%,-50%);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*100ms + .6s)}
+.fl span{display:grid;place-items:center;min-width:52px;height:46px;padding:0 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font:700 19px var(--display);color:var(--accent);box-shadow:0 8px 22px -10px var(--accent);animation:bob var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.7s)}
+@keyframes pop{from{opacity:0;scale:.2}}
+@keyframes bob{from{transform:translateY(-12px) rotate(-6deg)}to{transform:translateY(12px) rotate(6deg)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 24px}
+.stat{padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.stat b{display:block;font:700 var(--t1)/1 var(--display);color:var(--accent)}
+.stat span{color:var(--muted);font-size:20px}
+.facts{display:flex;flex-direction:column;gap:6px;color:var(--muted);padding-top:8px}
+.facts b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.orbit{max-width:280px;order:-1}.stats{grid-template-columns:1fr 1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{padding:9px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500;font-size:20px;transition:.25s;cursor:default}
+.chips.t li{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.chips li:hover{transform:translateY(-5px) rotate(-3deg);box-shadow:0 10px 20px -12px var(--accent)}
+.panel.on .chips li{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*70ms + .2s)}
+.two{display:grid;grid-template-columns:1fr;gap:44px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:32px}}
+
+.tl{position:relative;padding-left:36px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--accent);transform-origin:top;opacity:.5}
+.panel.on .tl::before{animation:grow 1.2s ease both}
+@keyframes grow{from{transform:scaleY(0)}}
+.job{position:relative;padding:0 0 40px}
+.job::before{content:"";position:absolute;left:-36px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.when{color:var(--muted);font-size:22px;font-weight:700}
+.job h3{font:700 var(--t2)/1.15 var(--display);margin:2px 0 4px}
+.job .r{color:var(--accent);font-weight:600;margin:0 0 12px}
+.job ul{margin:0 0 12px;padding-left:28px}.job p{margin:0}.tg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.tg span{font-size:18px;padding:3px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700}#path .job{padding-bottom:22px}.job li{margin-bottom:8px}.job li::marker{color:var(--accent)}
+.src{font-weight:600;font-size:22px;color:var(--accent);text-underline-offset:4px}
+.sw{animation:rise .5s both}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.cards .wide{grid-column:1/-1}.sides{margin:40px 0}.about{margin-top:56px}.about p{margin:0 0 16px}
+.card{padding:26px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+.card ul{margin:0;padding-left:20px}.card p{margin:0 0 4px}.card .m{color:var(--muted)}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+.ct{display:grid;grid-template-columns:1fr;gap:20px}
+.big{grid-column:1/-1;padding:48px 36px;border-radius:28px;color:var(--on-accent);background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#ff7bd5),var(--accent));background-size:240% 100%;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:-240% 0}}
+.big h2{margin-bottom:10px}.big p{max-width:60ch;margin:0 0 10px;opacity:.92}
+.row{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:.25s}
+.row:hover{border-color:var(--accent);transform:translateX(6px)}
+.row .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);flex:none}
+.row small{display:block;color:var(--muted);font-size:18px;line-height:1.3}.row span{font-weight:600;word-break:break-all}
+.cp{margin-left:auto;font:700 17px var(--body);border:1px solid var(--line);background:none;color:var(--accent);border-radius:999px;padding:5px 12px;cursor:pointer}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#path a.src{font-weight:700;font-size:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:1px}
+#path a.src:hover{opacity:.8}
+footer{text-align:center;color:var(--muted);font-size:18px;padding-bottom:32px}
+.panel>*:not(.fx){position:relative;z-index:1}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx b{position:absolute;font:700 var(--s,28px) var(--display);color:var(--accent);opacity:0;left:var(--x);will-change:transform;white-space:nowrap}
+.fx.up b{bottom:-60px;animation:up var(--t) linear infinite;animation-delay:var(--d)}
+.fx.fall b{top:-60px;animation:fall var(--t) linear infinite;animation-delay:var(--d)}
+.fx.fly b{top:var(--y);left:-120px;animation:fly var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes up{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%,90%{opacity:.42}50%{transform:translateY(-55vh) rotate(12deg)}100%{transform:translateY(-115vh) rotate(-10deg);opacity:0}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%,90%{opacity:.45}100%{transform:translateY(115vh) rotate(360deg);opacity:0}}
+@keyframes fly{0%{transform:translate(0,0) rotate(8deg);opacity:0}8%,92%{opacity:.5}25%{transform:translate(28vw,-50px)}50%{transform:translate(58vw,30px)}75%{transform:translate(88vw,-40px)}100%{transform:translate(120vw,0) rotate(8deg);opacity:0}}
+svg.i.hd{width:1em;height:1em;color:var(--accent);animation:hop 1.8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-8deg)}60%{transform:translateY(-14px) rotate(8deg)}}
+@media(max-width:860px){:root{--t1:30pt;--t2:22pt;--t3:16pt}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"/></symbol>
+<symbol id="case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.600-1.900 3.400-1.900 3.600 0 4.300 2.400 4.300 5.500zM5.300 7.400a2.100 2.100 0 1 1 0-4.200 2.100 2.100 0 0 1 0 4.200zM7.100 20.500H3.600V9h3.500zM22.200 0H1.800C.8 0 0 .8 0 1.700v20.600c0 .9.800 1.700 1.800 1.700h20.400c1 0 1.800-.8 1.800-1.700V1.700C24 .8 23.200 0 22.200 0z"/></symbol>
+</svg>
+<div class="orbs" aria-hidden="true"><i></i><i></i></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="Passerelles Numériques Vietnam"><img src="Avatar/logoPNV.jpg" alt="Passerelles Numériques Vietnam"></a>
+  <nav aria-label="Main">
+    <a href="#home" data-t="home"><svg class="i s"><use href="#home"/></svg><span data-i="n_home"></span></a>
+    <a href="#skills" data-t="skills"><svg class="i s"><use href="#star"/></svg><span data-i="n_skills"></span></a>
+    <a href="#experience" data-t="experience"><svg class="i s"><use href="#case"/></svg><span data-i="n_exp"></span></a>
+    <a href="#education" data-t="education"><svg class="i s"><use href="#cap"/></svg><span data-i="n_edu"></span></a>
+    <a href="#contact" data-t="contact"><svg class="i s"><use href="#mail"/></svg><span data-i="n_contact"></span></a>
+  </nav>
+  <div class="seg" role="group" aria-label="Profile view"><button data-lens="tester" aria-pressed="true">Tester</button><button data-lens="dev" aria-pressed="false">Developer</button></div>
+  <div class="seg sm" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="vi" aria-pressed="false">VI</button></div>
+  <button class="ibtn" id="theme" aria-label="Light / dark"><svg class="i s"><use id="themeUse" href="#moon"/></svg></button>
+</div></header>
+
+<main class="wrap">
+ <section class="panel" id="p-home">
+  <div class="hero">
+   <div>
+    <p class="hi rise" style="--i:0" data-i="hello"></p>
+    <h1 id="name" aria-label="Hồ Văn Tiết"></h1>
+    <p class="role rise" style="--i:4"><span id="typed"></span><span class="caret"></span></p>
+    <p class="sum rise" style="--i:5" id="sum"></p>
+    <div class="btns rise" style="--i:6">
+      <a class="btn p" href="#contact" data-i="b_contact"></a>
+      <a class="btn" href="#experience" data-i="b_exp"></a>
+    </div>
+    <div class="soc rise" style="--i:7">
+      <a href="https://github.com/vti0209" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i f"><use href="#gh"/></svg></a>
+      <a href="https://www.linkedin.com/in/ho-van-tiet-544132343" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i f"><use href="#in"/></svg></a>
+      <a href="mailto:tiet.ho27@student.passerellesnumeriques.org" aria-label="Email"><svg class="i s"><use href="#mail"/></svg></a>
+      <a href="tel:+84373532152" aria-label="Phone"><svg class="i s"><use href="#tel"/></svg></a>
+    </div>
+   </div>
+   <div class="orbit rise" style="--i:3"><div class="avatar"><img src="Avatar/avttit.jpg" alt="Hồ Văn Tiết"></div><div id="fl"></div></div>
+  </div>
+  <div class="stats rise" style="--i:8">
+    <div class="stat"><b data-to="3">0</b><span data-i="s1"></span></div>
+    <div class="stat"><b data-to="3">0</b><span data-i="s2"></span></div>
+    <div class="stat"><b data-to="3">0</b><span data-i="s3"></span></div>
+    <div class="stat"><b data-to="2">0</b><span data-i="s4"></span></div>
+  </div>
+  <div class="about rise" style="--i:9"><h2><svg class="i s hd"><use href="#user"/></svg><span data-i="ab_t"></span></h2><p data-i="ab_1"></p><p data-i="ab_2"></p><p data-i="ab_3"></p></div>
+  <div class="cards sides rise" style="--i:10"><div class="card"><h3 class="sub" data-i="te_t"></h3><ul id="teL"></ul></div><div class="card"><h3 class="sub" data-i="de_t"></h3><ul id="deL"></ul></div></div>
+  <div class="facts rise" style="--i:11">
+    <span><b data-i="f1"></b> An Hải, Sơn Trà, Da Nang</span>
+    <span><b data-i="f2"></b> <span data-i="v2"></span></span>
+    <span><b data-i="f3"></b> <span data-i="v3"></span></span>
+  </div>
+ </section>
+
+ <section class="panel" id="p-skills">
+  <h2 class="rise"><svg class="i s hd"><use href="#star"/></svg><span data-i="n_skills"></span></h2>
+  <div class="two">
+   <div class="rise" style="--i:1"><div class="cards" id="groups"></div></div>
+   <div class="rise" style="--i:2"><h3 class="sub" data-i="soft"></h3><ul class="chips" id="soft"></ul><p style="margin-top:18px" data-i="soft_p"></p></div>
+  </div>
+ </section>
+
+ <section class="panel" id="p-experience">
+  <h2 class="rise"><svg class="i s hd"><use href="#case"/></svg><span data-i="exp_t"></span></h2>
+  <p class="rise" style="--i:1" data-i="exp_p"></p><div class="tl rise" style="--i:2" id="jobs"></div>
+ </section>
+
+<section class="panel" id="p-education">
+  <h2 class="rise"><svg class="i s hd"><use href="#cap"/></svg><span data-i="n_edu"></span></h2>
+  <div class="cards">
+   <!-- 1. Học vấn đưa lên trên -->
+   <div class="card rise" style="--i:1">
+    <h3 class="sub" data-i="edu"></h3>
+    <p><b>Passerelles Numériques Vietnam – Da Nang College</b></p>
+    <p class="m"><span data-i="dip"></span><br><span data-i="dates"></span><br><span data-i="inprog"></span></p>
+   </div>
+
+   <!-- 2. Ngôn ngữ -->
+   <div class="card rise" style="--i:2">
+    <h3 class="sub" data-i="lang"></h3>
+    <ul><li data-i="l_en"></li><li data-i="l_vi"></li></ul>
+   </div>
+
+   <!-- 3. Chứng chỉ chuyển xuống dưới (cho span full ngang nếu muốn gọn hoặc giữ 1 cột) -->
+   <div class="card wide rise" style="--i:3">
+    <h3 class="sub" data-i="cert"></h3>
+    <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+      <div>
+        <p style="margin:0 0 6px;font-weight:700;color:var(--accent)">💻 Web Development &amp; Front-End</p>
+        <ul style="margin:0;padding-left:20px;line-height:1.6">
+          <li>Developing Websites and Front-Ends with Bootstrap — IBM</li>
+          <li>Introduction to Front-End Development — Meta</li>
+          <li>Introduction to Software Engineering — IBM</li>
+          <li>Build Dynamic User Interfaces (UI) for Websites — Coursera Project Network</li>
+          <li>Foundations of User Experience (UX) Design — Google</li>
+          <li>Developing Front-End Apps with React — IBM</li>
+          <li>Getting Started with Front-End and Web Development — IBM</li>
+        </ul>
+      </div>
+
+      <div>
+        <p style="margin:0 0 6px;font-weight:700;color:var(--accent)">🧠 Critical Thinking, Creativity &amp; Leadership</p>
+        <ul style="margin:0;padding-left:20px;line-height:1.6">
+          <li>Leadership and Organizational Behavior — Tecnológico de Monterrey</li>
+          <li>Critical Thinking Skills for the Professional — University of California, Davis</li>
+          <li>Introduction to Creative Thinking: Tools for Success — Imperial College London</li>
+        </ul>
+      </div>
+
+      <div>
+        <p style="margin:0 0 6px;font-weight:700;color:var(--accent)">🤖 Artificial Intelligence &amp; Productivity</p>
+        <ul style="margin:0;padding-left:20px;line-height:1.6">
+          <li>Accelerate Your Job Search with AI — Google</li>
+          <li>Start Writing Prompts like a Pro — Google</li>
+          <li>Google AI Essentials — Google</li>
+          <li>Google AI Professional Certificate — Google
+            <ul style="margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:14px">
+              <li>AI Fundamentals — Course 1 of 7</li>
+              <li>AI for Brainstorming and Planning — Course 2 of 7</li>
+              <li>AI for Research and Insights — Course 3 of 7</li>
+              <li>AI for Writing and Communicating — Course 4 of 7</li>
+              <li>AI for Content Creation — Course 5 of 7</li>
+              <li>AI for Data Analysis — Course 6 of 7</li>
+              <li>AI for App Building — Course 7 of 7</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p style="margin:0 0 6px;font-weight:700;color:var(--accent)">📊 Data Analysis &amp; Cloud Computing</p>
+        <ul style="margin:0;padding-left:20px;line-height:1.6">
+          <li>Introduction to Data Analysis Using Python — Google</li>
+          <li>Configuration Management and the Cloud — Google</li>
+        </ul>
+      </div>
+
+      <div>
+        <p style="margin:0 0 6px;font-weight:700;color:var(--accent)">📋 Project Management &amp; Professional Development</p>
+        <ul style="margin:0;padding-left:20px;line-height:1.6">
+          <li>Agile Project Management — Google</li>
+          <li>Grow as a Manager — Google</li>
+        </ul>
+      </div>
+    </div>
+   </div>
+
+   <!-- 4. Hành trình học tập -->
+   <div class="card wide rise" style="--i:4">
+    <h3 class="sub" data-i="path_t"></h3>
+    <div class="tl" id="path"></div>
+    <p data-i="path_cta" style="margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--accent);text-align:center;letter-spacing:.4px"></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="p-contact">
+  <div class="ct">
+   <div class="big rise"><h2><svg class="i s hd"><use href="#mail"/></svg><span data-i="c_t"></span></h2><p id="cta"></p><p data-i="c_open"></p></div>
+   <div class="row rise" style="--i:1"><span class="ic"><svg class="i s"><use href="#mail"/></svg></span><div><small>Email</small><span>tiet.ho27@student.passerellesnumeriques.org</span></div><button class="cp" id="copy" data-i="copy"></button></div>
+   <a class="row rise" style="--i:2" href="tel:+84373532152"><span class="ic"><svg class="i s"><use href="#tel"/></svg></span><div><small data-i="phone"></small><span>+84 373 532 152</span></div></a>
+   <a class="row rise" style="--i:3" href="https://github.com/vti0209" target="_blank" rel="noopener"><span class="ic"><svg class="i f"><use href="#gh"/></svg></span><div><small>GitHub</small><span>github.com/vti0209</span></div></a>
+   <a class="row rise" style="--i:4" href="https://www.linkedin.com/in/ho-van-tiet-544132343" target="_blank" rel="noopener"><span class="ic"><svg class="i f"><use href="#in"/></svg></span><div><small>LinkedIn</small><span>ho-van-tiet-544132343</span></div></a>
+   <div class="row rise" style="--i:5"><span class="ic"><svg class="i s"><use href="#pin"/></svg></span><div><small data-i="loc"></small><span>An Hải, Sơn Trà, Da Nang</span></div></div>
+  </div>
+ </section>
+</main>
+<footer style="background:var(--surface);color:var(--muted);padding:48px 24px 28px;border-top:1px solid var(--line);text-align:left;margin-top:24px">
+  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid var(--line)">
+    
+    <!-- Cột 1: Thông tin cá nhân, Trường học & Trạng thái thực tập -->
+    <div>
+      <h3 style="color:var(--ink);margin:0 0 4px;font:700 22px var(--display);letter-spacing:.5px">HỒ VĂN TIẾT</h3>
+      <p data-i="ft_role" style="color:var(--accent);font-weight:700;margin:0 0 8px;font-size:16px"></p>
+      <p style="margin:0 0 12px;font-size:15px;color:var(--ink);font-weight:600">
+        Da Nang College &times; Passerelles Num&eacute;riques Vietnam
+      </p>
+      <p data-i="ft_desc" style="margin:0 0 14px;font-size:15px;line-height:1.55"></p>
+      <div data-i="ft_open" style="display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:700;line-height:1.4"></div>
+    </div>
+
+    <!-- Cột 2: Liên kết nhanh -->
+    <div>
+      <h4 data-i="ft_links" style="color:var(--ink);margin:0 0 12px;font:700 18px var(--display)"></h4>
+      <ul style="list-style:none;padding:0;margin:0;font-size:16px;line-height:2.1">
+        <li><a href="#home" data-i="n_home" style="text-decoration:none"></a></li>
+        <li><a href="#skills" data-i="n_skills" style="text-decoration:none"></a></li>
+        <li><a href="#experience" data-i="n_exp" style="text-decoration:none"></a></li>
+        <li><a href="#education" data-i="n_edu" style="text-decoration:none"></a></li>
+        <li><a href="#contact" data-i="n_contact" style="text-decoration:none"></a></li>
+      </ul>
+    </div>
+
+    <!-- Cột 3: Thông tin liên hệ đầy đủ -->
+    <div>
+      <h4 data-i="ft_conn" style="color:var(--ink);margin:0 0 12px;font:700 18px var(--display)"></h4>
+      <ul style="list-style:none;padding:0;margin:0;font-size:15px;line-height:1.9">
+        <li data-i="ft_loc"></li>
+        <li>✉️ <a href="mailto:tiet.ho27@student.passerellesnumeriques.org" style="color:var(--accent);text-decoration:none;word-break:break-all">tiet.ho27@student.passerellesnumeriques.org</a></li>
+        <li>📞 <a href="tel:+84373532152" style="color:var(--ink);text-decoration:none">+84 373 532 152</a></li>
+        <li>🔗 LinkedIn: <a href="https://www.linkedin.com/in/ho-van-tiet-544132343" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:none">ho-van-tiet-544132343 ↗</a></li>
+        <li>💻 GitHub: <a href="https://github.com/vti0209" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:none">github.com/vti0209 ↗</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bản quyền & Lên đầu trang -->
+  <div style="max-width:1180px;margin:20px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:15px">
+    <span data-i="ft_copy"></span>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" data-i="ft_top" style="color:var(--accent);font-weight:700;text-decoration:none"></a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),root=document.documentElement;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const I={
+en:{ft_role:"IT Student | Aspiring Software Tester & Developer",
+ft_desc:"Building clean, reliable web applications with attention to detail.",
+ft_open:"Open to Internship Opportunities: Software Testing & Software Development",
+ft_links:"Quick Links",
+ft_conn:"Contact & Profiles",
+ft_loc:"📍 Da Nang, Vietnam",
+ft_copy:"© 2026 Hồ Văn Tiết. All Rights Reserved.", path_cta:"GIVE ME THE OPPORTUNITY TO COLLABORATE AND GROW TOGETHER WITH YOUR COMPANY.",
+ft_top:"Back to top ↑", n_home:"Home",n_skills:"Skills",n_exp:"Experience",n_edu:"Education",n_contact:"Contact",hello:"Hello, I’m",b_contact:"Contact me",b_exp:"View experience",
+s1:"Projects",s2:"Months interning",s3:"Certificates",s4:"Languages",f1:"Based in",f2:"Studying",v2:"Software Engineering, until Oct 2027",f3:"Internship",v3:"ITDragons, Jun – Aug 2026",
+tech:"Technical skills",soft:"Soft skills",exp_t:"Experience and projects",edu:"Education",dip:"Diploma in Software Engineering",dates:"Oct 2024 – Oct 2027",cert:"Certificates (Coursera, 2026)",lang:"Languages",l_en:"English",l_vi:"Vietnamese",
+c_t:"Let’s work together",copy:"Copy",phone:"Phone",loc:"Location",copied:"Email copied",ab_t:"About me",te_t:"Testing",de_t:"Development",path_t:"Learning path",inprog:"In progress, expected graduation Oct 2027",c_open:"Open to Software Tester / QA internships and Full-stack Developer internships.",
+ab_1:"I’m Hồ Văn Tiết, a Software Engineering student at Passerelles Numériques Vietnam – Da Nang College (Oct 2024 – Oct 2027), based in An Hải, Sơn Trà, Da Nang. I’m a detail-oriented problem solver who learns by building and testing real projects.",
+ab_2:"In 2026 I worked on three projects: a course management system built with Laravel and MySQL, a community event platform with separate backend APIs and frontend clients, and a 3-month internship on a DeFi project at ITDragons, where I tested financial data such as PnL and APR.",
+ab_3:"I like seeing software from both sides: as a tester who checks that it behaves correctly, and as a developer who builds it. I’m looking for a team where I can keep learning and contribute to real products.",
+soft_p:"A detail-oriented problem solver who learns fast, adapts to new tools and works well with development teams.",
+exp_p:"Three projects from April to August 2026: a course management system, a community event platform and a DeFi internship. Switch between Tester and Developer above to see my role on each one.",
+te_l:["Manual and functional testing","API testing of registration and authentication flows","Validating financial data: PnL, APR, fees and rewards","Checking RBAC and permissions across user roles","Bug tracking with Jira"],
+de_l:["Backend with PHP/Laravel and MySQL","RESTful APIs with Bearer Token authentication","Frontend with HTML/CSS, JavaScript and React.js","Python for data processing and Discord notifications","UI design with Figma"],
+sum_tester:"I care about clean, user-friendly interfaces and reliable web applications. I test manually, track bugs and check quality across academic and team projects. I want to apply these skills to real products, work with development teams and grow into a strong QA engineer.",
+sum_dev:"I enjoy building clean, user-friendly interfaces and reliable web applications. I have worked on both frontend and backend in academic and team projects. I want to apply these skills to real projects, work with development teams and keep growing as a full-stack developer.",
+cta_tester:"I’m looking for a tester internship where I can help a team ship reliable products.",cta_dev:"I’m looking for a full-stack internship where I can build and ship real features with a team.",
+soft_l:["Communication","Self-learning","Adaptability","Flexibility","Problem-solving","Time management"],
+ty_tester:["Software Tester Intern","Bug hunter","Financial data validator","Quality-minded"],ty_dev:["Full-stack Developer Intern","Laravel & MySQL","RESTful APIs","React.js interfaces"]},
+vi:{ft_role:"Sinh viên IT | Đam mê Software Tester & Developer",
+ft_desc:"Xây dựng các ứng dụng web tinh gọn, ổn định và chỉn chu đến từng chi tiết.",
+ft_open:"Đang tìm kiếm thực tập trên 5 Tháng: Kiểm thử & Phát triển phần mềm",
+ft_links:"Liên kết nhanh",
+ft_conn:"Liên hệ & Hồ sơ",
+ft_loc:"📍 Đà Nẵng, Việt Nam",
+ft_copy:"© 2026 Hồ Văn Tiết. Bảo lưu mọi quyền.", path_cta:"HÃY CHO TÔI CƠ HỘI ĐỂ HỢP TÁC VÀ CÙNG NHAU PHÁT TRIỂN VỚI DOANH NGHIỆP CỦA BẠN.",
+ft_top:"Lên đầu trang ↑", n_home:"Trang chủ",n_skills:"Kỹ năng",n_exp:"Kinh nghiệm",n_edu:"Học vấn",n_contact:"Liên hệ",hello:"Xin chào, mình là",b_contact:"Liên hệ ngay",b_exp:"Xem kinh nghiệm",
+s1:"Dự án",s2:"Tháng thực tập",s3:"Chứng chỉ",s4:"Ngôn ngữ",f1:"Học tập và sinh sống tại",f2:"Đang học",v2:"Công nghệ thông tin, đến 10/2027",f3:"Đã có kinh nghiệm Thực tập",v3:"ITDragons, 06 – 08/2026",
+tech:"Kỹ năng chuyên môn",soft:"Kỹ năng mềm",exp_t:"Kinh nghiệm và dự án",edu:"Học vấn",dip:"Bằng Kỹ sư công nghệ thông tin",dates:"10/2024 – 10/2027",cert:"Chứng chỉ (Coursera, 2026)",lang:"Ngôn ngữ",l_en:"Tiếng Anh",l_vi:"Tiếng Việt",
+c_t:"Cùng làm việc nhé",copy:"Sao chép",phone:"Điện thoại",loc:"Địa chỉ",copied:"Đã sao chép email",ab_t:"Về mình",te_t:"Kiểm thử",de_t:"Phát triển",path_t:"Hành trình học tập",inprog:"Đang theo học, dự kiến tốt nghiệp 10/2027",c_open:"Sẵn sàng cho vị trí thực tập Software Tester / QA và Full-stack Developer.",
+ab_1:"Mình là Hồ Văn Tiết, sinh viên ngành Công nghệ thông tin tại Passerelles Numériques Vietnam – Cao đẳng Đà Nẵng (10/2024 – 10/2027), Học tập tại An Hải, Sơn Trà, Đà Nẵng. Mình là người tỉ mỉ, thích giải quyết vấn đề và học qua việc xây dựng, kiểm thử các dự án thực tế.",
+ab_2:"Năm 2026, mình tham gia ba dự án: hệ thống quản lý khóa học bằng Laravel và MySQL, nền tảng sự kiện cộng đồng với API backend và giao diện frontend riêng, và kỳ thực tập 3 tháng tại ITDragons trong dự án DeFi, nơi mình kiểm thử dữ liệu tài chính như PnL và APR.",
+ab_3:"Mình thích nhìn phần mềm từ cả hai phía: là tester kiểm tra hệ thống hoạt động đúng, và là developer xây dựng nên nó. Mình đang tìm một đội ngũ để tiếp tục học hỏi và đóng góp cho sản phẩm thực tế.",
+soft_p:"Người tỉ mỉ, giải quyết vấn đề tốt, học nhanh, thích nghi với công cụ mới và phối hợp tốt với đội phát triển.",
+exp_p:"Ba dự án từ tháng 4 đến tháng 8/2026: hệ thống quản lý khóa học, nền tảng sự kiện cộng đồng và kỳ thực tập dự án DeFi. Chuyển giữa Tester và Developer ở trên để xem vai trò của mình trong từng dự án.",
+te_l:["Kiểm thử thủ công và kiểm thử chức năng","Kiểm thử API cho luồng đăng ký và xác thực","Xác thực dữ liệu tài chính: PnL, APR, phí và phần thưởng","Kiểm tra RBAC và quyền truy cập theo vai trò","Theo dõi lỗi với Jira"],
+de_l:["Backend với PHP/Laravel và MySQL","RESTful API với xác thực Bearer Token","Frontend với HTML/CSS, JavaScript và React.js","Python xử lý dữ liệu và thông báo Discord","Thiết kế giao diện với Figma"],
+sum_tester:"Mình quan tâm đến giao diện sạch, thân thiện và các ứng dụng web đáng tin cậy. Mình kiểm thử thủ công, theo dõi lỗi và đảm bảo chất lượng qua các dự án học tập và nhóm. Mình muốn áp dụng kỹ năng vào sản phẩm thực tế, làm việc cùng đội phát triển và trở thành QA engineer vững vàng.",
+sum_dev:"Mình thích xây dựng giao diện sạch, thân thiện và các ứng dụng web ổn định. Mình đã làm cả frontend và backend trong các dự án học tập và nhóm. Mình muốn áp dụng kỹ năng vào dự án thực tế, làm việc cùng đội phát triển và tiếp tục phát triển thành full-stack developer.",
+cta_tester:"Mình đang tìm vị trí thực tập tester để cùng đội ngũ phát hành sản phẩm đáng tin cậy.",cta_dev:"Mình đang tìm vị trí thực tập full-stack để cùng đội ngũ xây dựng tính năng thực tế.",
+soft_l:["Giao tiếp","Tự học","Thích nghi","Linh hoạt","Giải quyết vấn đề","Quản lý thời gian"],
+ty_tester:["Thực tập sinh Software Tester","Thợ săn bug","Kiểm chứng dữ liệu tài chính","Tư duy chất lượng"],ty_dev:["Thực tập sinh Full-stack Developer","Laravel & MySQL","RESTful API","Giao diện React.js"]}};
+const TECH={tester:["MySQL","HTML/CSS","JavaScript","PHP/Python","React Native","Figma","Git/GitHub","Jira"],dev:["Python","PHP","React.js","HTML/CSS","JavaScript","React Native","MySQL","Figma"]};
+const FL={tester:["🐞","Jira","SQL","✔","Git","API"],dev:["PHP","JS","React","Py","</>","Git"]};
+const JOBS=[
+{t:"ITDragons Co., Ltd Internship",w:{en:"Jun – Aug 2026",vi:"06 – 08/2026"},l:"https://github.com/vti0209",lb:"github.com/vti0209",
+ r:{tester:{en:"Tester Intern",vi:"Thực tập sinh Tester"},dev:{en:"Tester Intern",vi:"Thực tập sinh Tester"}},
+ b:{tester:{en:["Completed a 3-month internship at ITDragons, contributing to a DeFi project through software testing, data validation and quality assurance.","Tested financial data, including PnL, APR and fee/reward, to ensure accuracy and consistency.","Investigated data discrepancies and validated token and transaction logic using Python and MySQL, while managing automated Discord notifications."],
+ vi:["Hoàn thành 3 tháng thực tập tại ITDragons, tham gia dự án DeFi với vai trò kiểm thử phần mềm, xác thực dữ liệu và đảm bảo chất lượng.","Kiểm thử dữ liệu tài chính như PnL, APR, phí/phần thưởng để đảm bảo chính xác và nhất quán.","Điều tra sai lệch dữ liệu, xác thực logic token và giao dịch bằng Python và MySQL, đồng thời quản lý thông báo Discord tự động."]},
+ dev:{en:["Completed a 3-month internship at ITDragons, working on a DeFi project to test software and improve product quality.","Tested and verified financial data, including PnL, APR and transaction summaries.","Developed and improved a transaction matrix feature, tracked tokens and optimized data processing time using Python and MySQL. Also managed notifications through Discord."],
+ vi:["Hoàn thành 3 tháng thực tập tại ITDragons, làm việc trong dự án DeFi để kiểm thử phần mềm và nâng cao chất lượng sản phẩm.","Kiểm thử và xác minh dữ liệu tài chính, gồm PnL, APR và tổng hợp giao dịch.","Phát triển và cải tiến tính năng ma trận giao dịch, theo dõi token và tối ưu thời gian xử lý dữ liệu bằng Python và MySQL; quản lý thông báo qua Discord."]}}},
+{t:"Community Event Platform",w:{en:"Jun 2026",vi:"06/2026"},l:"https://github.com/Community-Event-Platform",lb:"github.com/Community-Event-Platform",
+ r:{tester:{en:"Software Tester",vi:"Software Tester"},dev:{en:"Full-stack Developer",vi:"Full-stack Developer"}},
+ b:{tester:{en:["Tested event management and registration workflows across organizer and attendee interfaces, ensuring consistency between frontend and backend.","Validated business logic for event capacity, paid-event locking and waitlist processing under different registration scenarios.","Performed API and functional testing for event discovery, dynamic registration forms and authentication, verifying data integrity and error handling."],
+ vi:["Kiểm thử luồng quản lý sự kiện và đăng ký ở giao diện nhà tổ chức và người tham dự, đảm bảo frontend và backend nhất quán.","Xác thực logic nghiệp vụ về sức chứa sự kiện, khóa sự kiện có phí và xử lý danh sách chờ trong nhiều kịch bản đăng ký.","Kiểm thử API và chức năng cho tìm kiếm sự kiện, form đăng ký động và xác thực, đảm bảo toàn vẹn dữ liệu và xử lý lỗi."]},
+ dev:{en:["Contributed to a comprehensive event platform with distinct backend APIs and frontend client interfaces for organizers and attendees.","Engineered RESTful API endpoints and backend logic in PHP/Laravel for event capacity management, automated paid-event locking and waitlist processing.","Developed event discovery, dynamic registration form handling and user authentication modules, integrated securely via Axios and Bearer Token."],
+ vi:["Tham gia phát triển nền tảng sự kiện gồm các API backend và giao diện frontend riêng cho nhà tổ chức và người tham dự.","Xây dựng RESTful API và logic backend bằng PHP/Laravel cho quản lý sức chứa, tự động khóa sự kiện có phí và xử lý danh sách chờ.","Phát triển các module khám phá sự kiện, form đăng ký động và xác thực người dùng, tích hợp an toàn qua Axios và Bearer Token."]}}},
+{t:"TVD – Online Course Management System",w:{en:"Apr 2026",vi:"04/2026"},l:"https://github.com/vti0209/tvd-course-management.git",lb:"github.com/vti0209/tvd-course-management",
+ r:{tester:{en:"Software Tester",vi:"Software Tester"},dev:{en:"Full-stack Developer",vi:"Full-stack Developer"}},
+ b:{tester:{en:["Tested core course management functions, including CRUD operations, search, filtering and database interactions, using Laravel and MySQL.","Verified authentication and role-based access control (RBAC), ensuring correct permissions and data access across user roles.","Performed functional testing to validate expected system behavior, identify potential defects and ensure data consistency."],
+ vi:["Kiểm thử các chức năng quản lý khóa học cốt lõi: CRUD, tìm kiếm, lọc và tương tác cơ sở dữ liệu với Laravel và MySQL.","Xác minh xác thực và phân quyền theo vai trò (RBAC), đảm bảo quyền truy cập và dữ liệu đúng với từng nhóm người dùng.","Kiểm thử chức năng để xác nhận hành vi hệ thống, phát hiện lỗi tiềm ẩn và đảm bảo nhất quán dữ liệu."]},
+ dev:{en:["Developed a full-stack course management system using Laravel (MVC) and MySQL, managing database schemas and full CRUD operations.","Implemented secure authentication and role-based access control (RBAC) to manage user and administrator permissions.","Integrated dynamic search, filtering and core navigation features to improve usability and overall system performance."],
+ vi:["Xây dựng hệ thống quản lý khóa học full-stack bằng Laravel (MVC) và MySQL, thiết kế schema và đầy đủ CRUD.","Triển khai xác thực an toàn và phân quyền theo vai trò (RBAC) cho người dùng và quản trị viên.","Tích hợp tìm kiếm động, bộ lọc và điều hướng chính để cải thiện trải nghiệm và hiệu năng hệ thống."]}}}];
+const TABS=["home","skills","experience","education","contact"];
+const TAGS=[["DeFi","Python","MySQL","Discord","PnL","APR"],["PHP/Laravel","REST API","Axios","Bearer Token","Waitlist logic"],["Laravel (MVC)","MySQL","RBAC","CRUD"]];
+const PATH=[
+  {w:{en:"Oct 2024",vi:"10/2024"},t:{en:'Started the IT journey – Began the Information Technology training program at Passerelles Numériques Vietnam (PNV) Da Nang, in partnership with Da Nang College.',vi:'Bắt đầu hành trình IT – Bắt đầu chương trình đào tạo Công nghệ thông tin tại Passerelles Numériques Vietnam (PNV) Đà Nẵng, phối hợp với Cao đẳng Đà Nẵng.'}},
+  {w:{en:"2025",vi:"2025"},t:{en:'Built core foundations – Studied and practiced fundamentals in programming, databases, algorithms, design, pitching ideas, software development, and soft skills such as teamwork, professional communication, and English.',vi:'Xây dựng nền tảng chuyên môn – Học tập nền tảng cơ bản và thực hành các kiến thức về lập trình, cơ sở dữ liệu, giải thuật, thiết kế, trình bày ý tưởng, phát triển phần mềm... và các kỹ năng mềm như làm việc nhóm, giao tiếp chuyên nghiệp, Tiếng Anh,...'}},
+  {w:{en:"Apr 2026",vi:"04/2026"},t:{en:'Developed practical skills – Applied knowledge to hands-on practice projects (see the projects I have practiced on my <a href="https://github.com/vti0209" target="_blank" rel="noopener" class="src">GitHub</a> page), software development, and functional and business logic testing.',vi:'Phát triển kỹ năng thực tế – Vận dụng kiến thức vào thực hành các dự án (hãy xem các dự án tôi đã luyện tập tại trang <a href="https://github.com/vti0209" target="_blank" rel="noopener" class="src">GitHub</a> của tôi), phát triển phần mềm và kiểm thử chức năng, nghiệp vụ hệ thống.'}},
+  {w:{en:"Jun – Aug 2026",vi:"06/2026 – 08/2026"},t:{en:'Enterprise internship experience – Completed a 3-month internship at ITDragons Da Nang as a Tester, gaining practical software testing experience and working in a real-world environment.',vi:'Trải nghiệm thực tập doanh nghiệp – Hoàn thành 3 tháng thực tập tại công ty ITDragons Đà Nẵng với vai trò Tester, đã tích lũy kinh nghiệm kiểm thử phần mềm và làm việc trong môi trường thực tế.'}},
+  {w:{en:"2026",vi:"2026"},t:{en:'Expanded career direction – Continued developing Software Testing and Software Development skills, enhancing analytical thinking and problem-solving abilities, always ready to learn and looking for new opportunities for the upcoming 5-month graduation internship (expected April–August 2027).',vi:'Mở rộng định hướng nghề nghiệp – Tiếp tục phát triển kỹ năng Software Testing và Software Development, nâng cao tư duy phân tích và khả năng giải quyết vấn đề, luôn luôn sẵn sàng học hỏi và đang tìm kiếm những cơ hội mới cho Kỳ thực tập tốt nghiệp 5 tháng sắp tới (Dự kiến vào tháng 4–8 năm 2027).'}},
+  {w:{en:"Oct 2027",vi:"10/2027"},t:{en:'Expected graduation – Completing the Information Technology training program and earning a Diploma in Software Engineering from Passerelles Numériques Vietnam (PNV) and Da Nang College.',vi:'Dự kiến tốt nghiệp – Hoàn thành chương trình đào tạo Công nghệ thông tin và có tấm bằng Diploma in Software Engineering tại Passerelles Numériques Vietnam (PNV) và Cao đẳng Đà Nẵng.'}},
+  {w:{en:"Nov 2027",vi:"11/2027"},t:{en:'Continued learning at IT companies – Continuing to advance expertise in AI and innovative, creative thinking in regional enterprises.',vi:'Tiếp tục học hỏi ở công ty IT – Tiếp tục nâng cao chuyên môn về AI, tư duy mới - sáng tạo ở các doanh nghiệp trong khu vực.'}}
+];
+const GR={testing:{en:"Testing",vi:"Kiểm thử",items:{en:["Manual testing","Functional testing","API testing","Data validation","Bug tracking","RBAC and authentication checks"],vi:["Kiểm thử thủ công","Kiểm thử chức năng","Kiểm thử API","Xác thực dữ liệu","Theo dõi lỗi","Kiểm tra RBAC và xác thực"]}},backend:{en:"Backend and data",vi:"Backend và dữ liệu",items:["PHP / Laravel","Python","MySQL","RESTful APIs"]},frontend:{en:"Frontend",vi:"Frontend",items:["HTML/CSS","JavaScript","React.js","React Native","Axios"]},tools:{en:"Tools and design",vi:"Công cụ và thiết kế",items:["Git/GitHub","Jira","Figma"]}};
+const FXL={home:{tester:["🐞","✔","🔍","Jira","SQL"],dev:["{ }","</>","PHP","JS","React"]},skills:{tester:["PASS","200","404","assert","✔","FAIL"],dev:["GET","POST","SELECT","=>","{ }","git"]},experience:{all:["PnL","APR","$","DeFi","CRUD","RBAC","API","Discord"]},education:{all:["🎓","📚","✏️","🏅","A+","2026"]},contact:{all:["✉","✈","☎","📍","@","💬"]}};
+const FXT={home:"up",skills:"up",experience:"up",education:"fall",contact:"fly"};
+function fx(){Object.keys(FXL).forEach(p=>{const el=$("#p-"+p);const old=el.querySelector(".fx");if(old)old.remove();const o=FXL[p],l=o[lens]||o.all;const d=document.createElement("div");d.className="fx "+FXT[p];d.setAttribute("aria-hidden","true");
+ d.innerHTML=Array.from({length:12},(_,k)=>`<b style="--x:${(k*29+7)%90+3}%;--y:${(k*23+10)%75+8}%;--t:${10+k%4*3}s;--d:-${k*1.7}s;--s:${22+k%3*8}px">${esc(l[k%l.length])}</b>`).join("");el.prepend(d)})}
+function groups(){const ord=lens==="tester"?["testing","tools","backend","frontend"]:["backend","frontend","tools","testing"];
+ $("#groups").innerHTML=ord.map(k=>{const g=GR[k],it=Array.isArray(g.items)?g.items:g.items[lang];return `<div class="card"><h3 class="sub">${g[lang]}</h3><ul class="chips t">${it.map((x,i)=>`<li style="--k:${i}">${esc(x)}</li>`).join("")}</ul></div>`}).join("")}
+let lens="tester",lang=/^vi/i.test(navigator.language)?"vi":"en",tw=0,fresh=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+if(store.get("lang"))lang=store.get("lang");if(store.get("theme"))root.dataset.theme=store.get("theme");
+
+function name(){$("#name").innerHTML=[..."Hồ Văn Tiết"].map((c,i)=>`<span class="ch" style="--d:${i}">${c}</span>`).join("")}
+async function typer(){const my=++tw,ph=I[lang]["ty_"+lens],el=$("#typed");
+ if(reduce){el.textContent=ph[0];return}
+ for(let i=0;my===tw;i++){const w=ph[i%ph.length];
+  for(let c=1;c<=w.length&&my===tw;c++){el.textContent=w.slice(0,c);await sleep(55)}
+  await sleep(1500);
+  for(let c=w.length-1;c>=0&&my===tw;c--){el.textContent=w.slice(0,c);await sleep(28)}
+  await sleep(300)}}
+function render(anim){
+ const T=I[lang];root.lang=lang;root.dataset.lens=lens;
+ $$("[data-i]").forEach(e=>{if(T[e.dataset.i]!=null)e.textContent=T[e.dataset.i]});
+ $$("[data-lens]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lens===lens));
+ $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ $("#sum").textContent=T["sum_"+lens];$("#cta").textContent=T["cta_"+lens];
+ $("#teL").innerHTML=T.te_l.map(x=>"<li>"+x+"</li>").join("");$("#deL").innerHTML=T.de_l.map(x=>"<li>"+x+"</li>").join("");
+ $("#path").innerHTML=PATH.map(p=>`<div class="job"><div class="when">${p.w[lang]}</div><p>${p.t[lang]}</p></div>`).join("");fx();
+ groups();
+ $("#soft").innerHTML=T.soft_l.map((x,k)=>`<li style="--k:${k}">${x}</li>`).join("");
+ $("#fl").innerHTML=FL[lens].map((x,k)=>{const a=(k/6)*6.283-1.57;return `<div class="fl" style="--k:${k};--t:${2.2+k*.35}s;left:${50+46*Math.cos(a)}%;top:${50+46*Math.sin(a)}%"><span>${esc(x)}</span></div>`}).join("");
+ $("#jobs").innerHTML=JOBS.map((j,i)=>`<article class="job ${anim?"sw":""}"><div class="when">${j.w[lang]}</div><h3>${j.t}</h3><p class="r">${j.r[lens][lang]}</p><div class="tg">${TAGS[i].map(x=>"<span>"+x+"</span>").join("")}</div><ul>${j.b[lens][lang].map(x=>"<li>"+x+"</li>").join("")}</ul><a class="src" href="${j.l}" target="_blank" rel="noopener">${j.lb}</a></article>`).join("");
+ typer()}
+function count(){$$(".stat b").forEach(b=>{const to=+b.dataset.to;if(reduce){b.textContent=to;return}const t0=performance.now();
+ (function f(t){const p=Math.min((t-t0)/1100,1);b.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+function show(){let h=location.hash.slice(1);if(!TABS.includes(h))h="home";
+ TABS.forEach(t=>{$("#p-"+t).classList.toggle("on",t===h);const a=$(`nav a[data-t="${t}"]`);t===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+ if(h==="home"){name();count()}scrollTo(0,0)}
+function themeIcon(){const d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;$("#themeUse").setAttribute("href",d?"#sun":"#moon");return d}
+$("#theme").onclick=()=>{const d=themeIcon();root.dataset.theme=d?"light":"dark";store.set("theme",root.dataset.theme);themeIcon()};
+$$("[data-lens]").forEach(b=>b.onclick=()=>{lens=b.dataset.lens;render(true)});
+$$("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set("lang",lang);render(true)});
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText("tiet.ho27@student.passerellesnumeriques.org")}catch(e){}
+ const t=$("#toast");t.textContent=I[lang].copied;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+addEventListener("hashchange",show);
+render(false);themeIcon();show();
+</script>
+</body>
+</html>
