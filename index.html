@@ -56,8 +56,9 @@ nav a[aria-current]{background:var(--accent-soft);color:var(--accent)}
 .ibtn:hover{transform:rotate(25deg)}
 @media(max-width:860px){
  body{padding-bottom:84px}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;justify-content:space-around;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
- nav a{flex-direction:column;gap:2px;font-size:13px;padding:6px 10px;border-radius:14px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;width:100%;margin:0;justify-content:space-around;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));background:var(--surface);border-top:1px solid var(--line)}
+ nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;text-align:center;font-size:13px;padding:6px 2px;border-radius:14px}
+ nav a span{font-size:11px;font-size:clamp(10px,2.8vw,13px);white-space:nowrap}
  .seg button{padding:7px 10px;font-size:13px}.logo{font-size:20px}}
 @media(max-width:430px){.logo{display:none}header .wrap{justify-content:space-between}}
 
@@ -172,8 +173,9 @@ svg.i.hd{width:1em;height:1em;color:var(--accent);animation:hop 1.8s ease-in-out
 @media(min-width:861px) and (max-width:1024px){
  body{padding-bottom:84px}
  header .wrap{gap:8px}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;justify-content:space-around;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
- nav a{flex-direction:column;gap:2px;font-size:13px;padding:6px 10px;border-radius:14px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;width:100%;margin:0;justify-content:space-around;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));background:var(--surface);border-top:1px solid var(--line)}
+ nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;text-align:center;font-size:13px;padding:6px 2px;border-radius:14px}
+ nav a span{font-size:11px;font-size:clamp(10px,2.8vw,13px);white-space:nowrap}
  .seg button{padding:7px 9px;font-size:13px}
  .seg.sm button{padding:7px 8px}
  .hero{grid-template-columns:minmax(0,1fr) 280px;gap:24px}
@@ -213,8 +215,6 @@ svg.i.hd{width:1em;height:1em;color:var(--accent);animation:hop 1.8s ease-in-out
 }
 @media(max-width:360px){
  .wrap{padding-left:12px;padding-right:12px}
- nav{padding-left:4px;padding-right:4px}
- nav a{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px}
  .row{gap:8px;padding:12px}
  .row .ic{width:36px;height:36px}
  .cp{font-size:13px;padding:5px 7px}
